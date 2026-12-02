@@ -56,7 +56,3 @@ The [synthetic result](sample-reports/audit.json) covers four buckets and four u
 Pass `--live` to enable read-only AWS queries with the standard Boto3 credential chain. `--profile` selects a profile when needed. Configure a permitted AWS region and use temporary credentials for an authorized audit role. The [audit policy](policies/audit-read-only.json) uses the read actions needed by the tool. For a scoped inventory, narrow the bucket and IAM user ARNs. Account-level controls and inventory listing require a wildcard resource. STS GetCallerIdentity retrieves the active account ID without an explicit permission grant. [AWS S3 permissions](https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html) · [AWS IAM permissions](https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html) · [AWS STS GetCallerIdentity](https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html)
 
 The scope covers bucket-level configuration and IAM device enrollment. Object ACLs, access points, organization controls, IAM Identity Center, the root principal and authentication enforcement need separate checks. A public configuration is a review signal. Effective exposure also depends on other controls. Automated tests use local fixtures and unsigned SDK clients with Botocore Stubber.
-
-## Development disclosure
-
-OpenAI Codex assisted with implementation, documentation, and test development. Verification used synthetic data and local test doubles.
