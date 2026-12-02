@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "mode": "dry-run",
+  "status": "complete",
+  "resources_audited": {
+    "buckets": 4,
+    "users": 4
+  },
+  "severity_counts": {
+    "high": 3,
+    "medium": 3,
+    "low": 1
+  },
+  "findings": [
+    {
+      "control": "IAM_USER_MFA_MISSING",
+      "severity": "high",
+      "resource": "fictional-cloud-operator",
+      "evidence": {
+        "console_login_enabled": true,
+        "mfa_device_present": false
+      },
+      "remediation": "Enroll approved MFA for human users and review migration to federation or roles."
+    },
+    {
+      "control": "S3_PUBLIC_CONFIGURATION",
+      "severity": "high",
+      "resource": "fictional-northwind-ingestion",
+      "evidence": {
+        "public_policy_path": false,
+        "public_acl_path": true
+      },
+      "remediation": "Validate the intended audience and remove unintended public grants."
+    },
+    {
+      "control": "S3_PUBLIC_CONFIGURATION",
+      "severity": "high",
+      "resource": "fictional-northwind-public-assets",
+      "evidence": {
+        "public_policy_path": true,
+        "public_acl_path": false
+      },
+      "remediation": "Validate the intended audience and remove unintended public grants."
+    },
+    {
+      "control": "IAM_USER_MFA_MISSING",
+      "severity": "medium",
+      "resource": "fictional-legacy-exporter",
+      "evidence": {
+        "console_login_enabled": false,
+        "mfa_device_present": false
+      },
+      "remediation": "Enroll approved MFA for human users and review migration to federation or roles."
+    },
+    {
+      "control": "S3_BLOCK_PUBLIC_ACCESS_GAP",
+      "severity": "medium",
+      "resource": "fictional-northwind-ingestion",
+      "evidence": {
+        "disabled_flags": [
+          "BlockPublicAcls",
+          "IgnorePublicAcls",
+          "BlockPublicPolicy",
+          "RestrictPublicBuckets"
+        ]
+      },
+      "remediation": "Review policy requirements and enable applicable Block Public Access flags."
+    },
+    {
+      "control": "S3_BLOCK_PUBLIC_ACCESS_GAP",
+      "severity": "medium",
+      "resource": "fictional-northwind-public-assets",
+      "evidence": {
+        "disabled_flags": [
+          "RestrictPublicBuckets"
+        ]
+      },
+      "remediation": "Review policy requirements and enable applicable Block Public Access flags."
+    },
+    {
+      "control": "S3_RESTRICTED_PUBLIC_POLICY",
+      "severity": "low",
+      "resource": "fictional-northwind-archive",
+      "evidence": {
+        "restrict_public_buckets": true
+      },
+      "remediation": "Review the public policy and remove grants that are no longer required."
+    }
+  ],
+  "collection_errors": []
+}

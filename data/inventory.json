@@ -1,0 +1,70 @@
+{
+  "account_block": {},
+  "buckets": [
+    {
+      "name": "fictional-northwind-public-assets",
+      "block": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": false
+      },
+      "public_policy": true,
+      "public_acl": false,
+      "acl_disabled": true
+    },
+    {
+      "name": "fictional-northwind-archive",
+      "block": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+      },
+      "public_policy": true,
+      "public_acl": false,
+      "acl_disabled": true
+    },
+    {
+      "name": "fictional-northwind-ingestion",
+      "block": {},
+      "public_policy": false,
+      "public_acl": true,
+      "acl_disabled": false
+    },
+    {
+      "name": "fictional-northwind-backups",
+      "block": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+      },
+      "public_policy": false,
+      "public_acl": false,
+      "acl_disabled": true
+    }
+  ],
+  "users": [
+    {
+      "name": "fictional-ops-reader",
+      "console": true,
+      "mfa": true
+    },
+    {
+      "name": "fictional-cloud-operator",
+      "console": true,
+      "mfa": false
+    },
+    {
+      "name": "fictional-legacy-exporter",
+      "console": false,
+      "mfa": false
+    },
+    {
+      "name": "fictional-ci-reviewer",
+      "console": false,
+      "mfa": true
+    }
+  ]
+}
